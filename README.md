@@ -2,7 +2,7 @@
 
 A mobile-friendly shopping list app that stores everything in the browser.
 
-Production domain: <https://sp.alianzagyc.com>
+Production domain: <https://sl.alianzagyc.com>
 
 ## Features
 
@@ -49,9 +49,9 @@ src/
 ### Custom domain
 
 1. In the Vercel project, open **Settings → Domains** and add
-   `sp.alianzagyc.com`.
+   `sl.alianzagyc.com`.
 2. At the DNS provider of `alianzagyc.com`, create a `CNAME` record with the name
-   `sp`, using the target value Vercel shows for the domain.
+   `sl`, using the target value Vercel shows for the domain.
 3. Wait for DNS propagation. Vercel issues the HTTPS certificate automatically.
 
 ## About the data
@@ -59,4 +59,4 @@ src/
 Lists live only in the browser where they were created: they are not shared
 between devices, and clearing site data removes them. Storage is also separate
 for each domain, so lists created on a `*.vercel.app` URL will not appear on
-`sp.alianzagyc.com`.
+`sl.alianzagyc.com`.
