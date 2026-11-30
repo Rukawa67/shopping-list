@@ -16,6 +16,7 @@ export interface Messages {
   noActiveList: string
   statusPurchased: string
   statusEmpty: string
+  createdOn: (date: string) => string
   foundCount: (found: number, total: number) => string
 
   allLists: string
@@ -70,6 +71,7 @@ const messages: Record<Language, Messages> = {
     noActiveList: 'Create a list to start adding items.',
     statusPurchased: 'Purchased',
     statusEmpty: 'Empty',
+    createdOn: (date) => `Created on ${date}`,
     foundCount: (found, total) => `${found} of ${total} found`,
 
     allLists: 'All lists',
@@ -125,6 +127,7 @@ const messages: Record<Language, Messages> = {
     noActiveList: 'Crea una lista para empezar a agregar productos.',
     statusPurchased: 'Comprada',
     statusEmpty: 'Vacía',
+    createdOn: (date) => `Creada el ${date}`,
     foundCount: (found, total) =>
       `${found} de ${total} ${total === 1 ? 'encontrado' : 'encontrados'}`,
 
@@ -183,6 +186,7 @@ const messages: Record<Language, Messages> = {
     noActiveList: 'Crie uma lista para começar a adicionar itens.',
     statusPurchased: 'Comprada',
     statusEmpty: 'Vazia',
+    createdOn: (date) => `Criada em ${date}`,
     foundCount: (found, total) =>
       `${found} de ${total} ${total === 1 ? 'encontrado' : 'encontrados'}`,
 
@@ -242,3 +246,7 @@ function detectLocale(): { language: Language; locale: string } {
 export const { language, locale } = detectLocale()
 
 export const t = messages[language]
+
+/** Formats a timestamp for the user's region, e.g. "30 nov 2026". */
+export const formatDate = (timestamp: number) =>
+  new Date(timestamp).toLocaleDateString(locale, { dateStyle: 'medium' })

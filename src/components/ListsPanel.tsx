@@ -3,6 +3,7 @@ import { listHref } from '../lib/route.ts'
 import type { ShoppingList } from '../types.ts'
 import { BasketArt } from './BasketArt.tsx'
 import { BagIcon, CheckIcon } from './icons.tsx'
+import { ListDate } from './ListDate.tsx'
 import { NameForm } from './NameForm.tsx'
 import { focusRing } from './styles.ts'
 
@@ -69,8 +70,11 @@ export function ListsPanel({ lists, activeId, onCreate }: Props) {
                   <BagIcon className="size-7" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-lg leading-tight font-bold wrap-anywhere">
-                    {list.name}
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="max-w-full font-display text-lg leading-tight font-bold wrap-anywhere">
+                      {list.name}
+                    </span>
+                    <ListDate timestamp={list.createdAt} />
                   </span>
                   <Summary {...list} />
                 </span>

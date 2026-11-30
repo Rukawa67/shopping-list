@@ -1,5 +1,5 @@
 import { type Dispatch, type ReactNode, useState } from 'react'
-import { locale, t } from '../i18n.ts'
+import { formatDate, t } from '../i18n.ts'
 import { createId } from '../lib/id.ts'
 import { HOME_HREF, replaceWithHome } from '../lib/route.ts'
 import type { Action } from '../state/reducer.ts'
@@ -16,6 +16,7 @@ import {
 } from './icons.tsx'
 import { ItemForm } from './ItemForm.tsx'
 import { ItemRow } from './ItemRow.tsx'
+import { ListDate } from './ListDate.tsx'
 import { NameForm } from './NameForm.tsx'
 import {
   focusRing,
@@ -100,9 +101,13 @@ export function ListDetail({ list, dispatch }: Props) {
           />
         ) : (
           <div className="flex items-start gap-1">
-            <h2 className="min-w-0 flex-1 font-display text-3xl font-extrabold wrap-anywhere sm:text-4xl">
-              {list.name}
-            </h2>
+            {/* The date drops below the name when both don't fit on a line. */}
+            <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+              <h2 className="max-w-full font-display text-3xl font-extrabold wrap-anywhere sm:text-4xl">
+                {list.name}
+              </h2>
+              <ListDate timestamp={list.createdAt} />
+            </div>
             <button
               type="button"
               className={iconButton}
@@ -145,11 +150,7 @@ export function ListDetail({ list, dispatch }: Props) {
           <BasketArt className="w-28" />
           <p className="mt-2 flex items-center justify-center gap-2 font-display text-xl font-bold text-success">
             <CheckIcon />
-            {t.purchasedOn(
-              new Date(list.purchasedAt).toLocaleDateString(locale, {
-                dateStyle: 'medium',
-              }),
-            )}
+            {t.purchasedOn(formatDate(list.purchasedAt))}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button
