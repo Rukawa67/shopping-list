@@ -1,15 +1,28 @@
-import { type Dispatch, useState } from 'react'
+import { type Dispatch, type ReactNode, useState } from 'react'
 import { locale, t } from '../i18n.ts'
 import { createId } from '../lib/id.ts'
 import { HOME_HREF, replaceWithHome } from '../lib/route.ts'
 import type { Action } from '../state/reducer.ts'
 import type { Item, ShoppingList } from '../types.ts'
+import { BasketArt } from './BasketArt.tsx'
 import { ConfirmDialog } from './ConfirmDialog.tsx'
-import { BackIcon, CheckIcon, PencilIcon, TrashIcon } from './icons.tsx'
+import {
+  BackIcon,
+  BasketIcon,
+  CartIcon,
+  CheckIcon,
+  PencilIcon,
+  TrashIcon,
+} from './icons.tsx'
 import { ItemForm } from './ItemForm.tsx'
 import { ItemRow } from './ItemRow.tsx'
 import { NameForm } from './NameForm.tsx'
-import { iconButton, primaryButton, secondaryButton } from './styles.ts'
+import {
+  focusRing,
+  iconButton,
+  primaryButton,
+  secondaryButton,
+} from './styles.ts'
 
 interface Props {
   list: ShoppingList
@@ -30,13 +43,14 @@ export function ListDetail({ list, dispatch }: Props) {
   const purchase = () =>
     dispatch({ type: 'list/purchase', listId, now: Date.now() })
 
-  const renderItems = (title: string, items: Item[]) =>
+  const renderItems = (title: string, icon: ReactNode, items: Item[]) =>
     items.length > 0 && (
       <section aria-label={title}>
-        <h3 className="mb-2 text-sm font-bold tracking-wide text-stone-500 uppercase">
+        <h3 className="mb-2 flex items-center gap-2 font-display text-xl font-bold">
+          {icon}
           {title} ({items.length})
         </h3>
-        <ul className="divide-y divide-stone-100 rounded-2xl border border-stone-200 bg-white">
+        <ul className="receipt divide-y-2 divide-dashed divide-line">
           {items.map((item) => (
             <ItemRow
               key={item.id}
@@ -66,7 +80,7 @@ export function ListDetail({ list, dispatch }: Props) {
     <article className="space-y-5">
       <a
         href={HOME_HREF}
-        className="inline-flex min-h-11 items-center gap-2 font-bold text-emerald-700 md:hidden"
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full font-display text-lg font-bold text-primary md:hidden ${focusRing}`}
       >
         <BackIcon />
         {t.allLists}
@@ -86,7 +100,7 @@ export function ListDetail({ list, dispatch }: Props) {
           />
         ) : (
           <div className="flex items-start gap-1">
-            <h2 className="min-w-0 flex-1 font-display text-3xl font-bold break-words">
+            <h2 className="min-w-0 flex-1 font-display text-3xl font-extrabold wrap-anywhere sm:text-4xl">
               {list.name}
             </h2>
             <button
@@ -111,12 +125,12 @@ export function ListDetail({ list, dispatch }: Props) {
         {list.items.length > 0 && (
           <div className="mt-3 flex items-center gap-3">
             <progress
-              className="progress h-2 flex-1"
+              className="progress h-5 flex-1"
               aria-label={t.progressLabel}
               value={found.length}
               max={list.items.length}
             />
-            <span className="text-sm text-stone-500">
+            <span className="text-sm font-bold text-muted">
               {t.foundCount(found.length, list.items.length)}
             </span>
           </div>
@@ -126,9 +140,10 @@ export function ListDetail({ list, dispatch }: Props) {
       {list.purchasedAt !== null && (
         <div
           role="status"
-          className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
+          className="animate-pop rounded-3xl border-3 border-dashed border-success bg-success-soft p-5 text-center"
         >
-          <p className="flex items-center gap-2 font-bold text-emerald-800">
+          <BasketArt className="w-28" />
+          <p className="mt-2 flex items-center justify-center gap-2 font-display text-xl font-bold text-success">
             <CheckIcon />
             {t.purchasedOn(
               new Date(list.purchasedAt).toLocaleDateString(locale, {
@@ -136,7 +151,7 @@ export function ListDetail({ list, dispatch }: Props) {
               }),
             )}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               className={primaryButton}
@@ -169,12 +184,21 @@ export function ListDetail({ list, dispatch }: Props) {
       />
 
       {list.items.length === 0 && (
-        <p className="text-stone-500">
-          {t.emptyList}
-        </p>
+        <div className="py-4 text-center">
+          <BasketArt />
+          <p className="mt-4 text-muted">{t.emptyList}</p>
+        </div>
       )}
-      {renderItems(t.toBuy, pending)}
-      {renderItems(t.found, found)}
+      {renderItems(
+        t.toBuy,
+        <CartIcon className="size-6 text-primary" />,
+        pending,
+      )}
+      {renderItems(
+        t.found,
+        <BasketIcon className="size-6 text-success" />,
+        found,
+      )}
 
       {!purchased && list.items.length > 0 && (
         <button

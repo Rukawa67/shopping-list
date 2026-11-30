@@ -12,10 +12,11 @@ Production domain: <https://sl.alianzagyc.com>
 - Mark a whole list as purchased, then reopen it or shop it again
 - Data persisted in `localStorage` and synced between open tabs
 - Available in English, Spanish and Portuguese
+- Light and dark themes
 
 ## Stack
 
-React, TypeScript, Vite, Tailwind CSS and Google Fonts (Fraunces and Nunito).
+React, TypeScript, Vite, Tailwind CSS and Google Fonts (Baloo 2 and Quicksand).
 
 ## Development
 
@@ -39,12 +40,20 @@ List and item names are shown exactly as typed.
 All text lives in `src/i18n.ts`. To change or add a translation, edit that file;
 the build fails if a language is missing a message.
 
+## Themes
+
+The app follows the device's light or dark setting until the user picks a theme
+with the button in the header; that choice is then remembered in the browser.
+
+Colors are defined by role in `src/index.css`, with the dark theme overriding the
+same variables, so components don't need `dark:` variants.
+
 ## Project structure
 
 ```
 src/
   components/   UI components
-  lib/          id generation and hash routing
+  lib/          id generation, hash routing and theme
   state/        reducer, localStorage persistence and the store hook
   i18n.ts       translations and language detection
   types.ts      data model

@@ -1,8 +1,10 @@
+import { BasketArt } from './components/BasketArt.tsx'
+import { Header } from './components/Header.tsx'
 import { ListDetail } from './components/ListDetail.tsx'
 import { ListsPanel } from './components/ListsPanel.tsx'
 import { t } from './i18n.ts'
 import { createId } from './lib/id.ts'
-import { HOME_HREF, openList, useSelectedListId } from './lib/route.ts'
+import { openList, useSelectedListId } from './lib/route.ts'
 import { useShoppingStore } from './state/useShoppingStore.ts'
 
 export default function App() {
@@ -19,17 +21,14 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-dvh">
-      <header className="bg-emerald-800 text-white">
-        <div className="mx-auto max-w-5xl px-4 py-4">
-          <h1 className="font-display text-2xl font-bold">
-            <a href={HOME_HREF}>{t.title}</a>
-          </h1>
-        </div>
-      </header>
+    <div className="min-h-dvh pb-8">
+      <Header />
 
       {saveFailed && (
-        <p role="alert" className="bg-amber-100 px-4 py-3 text-amber-900">
+        <p
+          role="alert"
+          className="mx-auto mt-4 max-w-5xl bg-warning-soft px-4 py-3 text-on-warning sm:rounded-2xl"
+        >
           {t.saveFailed}
         </p>
       )}
@@ -43,9 +42,12 @@ export default function App() {
           {active ? (
             <ListDetail key={active.id} list={active} dispatch={dispatch} />
           ) : (
-            <p className="rounded-2xl border border-dashed border-stone-300 p-8 text-center text-stone-500">
-              {t.noActiveList}
-            </p>
+            <div className="rounded-3xl border-3 border-dashed border-control bg-surface p-8 text-center">
+              <BasketArt />
+              <p className="mt-4 font-display text-xl font-bold">
+                {t.noActiveList}
+              </p>
+            </div>
           )}
         </div>
       </main>

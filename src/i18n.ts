@@ -3,6 +3,9 @@ export type Language = 'en' | 'es' | 'pt'
 export interface Messages {
   title: string
   description: string
+  tagline: string
+  useLightTheme: string
+  useDarkTheme: string
   saveFailed: string
 
   listsLabel: string
@@ -53,6 +56,9 @@ const messages: Record<Language, Messages> = {
     title: 'Shopping List',
     description:
       'Create shopping lists, check off items as you find them, and keep everything saved in your browser.',
+    tagline: 'Fill your cart, one item at a time.',
+    useLightTheme: 'Switch to light theme',
+    useDarkTheme: 'Switch to dark theme',
     saveFailed:
       'Your changes can’t be saved in this browser. Check that site storage is allowed and not full.',
 
@@ -105,6 +111,9 @@ const messages: Record<Language, Messages> = {
     title: 'Lista de compras',
     description:
       'Crea listas de compras, marca los productos a medida que los encuentras y guarda todo en tu navegador.',
+    tagline: 'Llena tu carrito, producto por producto.',
+    useLightTheme: 'Cambiar a tema claro',
+    useDarkTheme: 'Cambiar a tema oscuro',
     saveFailed:
       'No se pueden guardar los cambios en este navegador. Verifica que el almacenamiento del sitio esté permitido y no esté lleno.',
 
@@ -160,6 +169,9 @@ const messages: Record<Language, Messages> = {
     title: 'Lista de compras',
     description:
       'Crie listas de compras, marque os itens conforme os encontra e salve tudo no seu navegador.',
+    tagline: 'Encha o carrinho, item por item.',
+    useLightTheme: 'Mudar para o tema claro',
+    useDarkTheme: 'Mudar para o tema escuro',
     saveFailed:
       'Não é possível salvar as alterações neste navegador. Verifique se o armazenamento do site está permitido e não está cheio.',
 
