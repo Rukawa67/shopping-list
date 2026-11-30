@@ -1,4 +1,5 @@
 import { type Dispatch, useState } from 'react'
+import { locale, t } from '../i18n.ts'
 import { createId } from '../lib/id.ts'
 import { HOME_HREF, replaceWithHome } from '../lib/route.ts'
 import type { Action } from '../state/reducer.ts'
@@ -68,14 +69,14 @@ export function ListDetail({ list, dispatch }: Props) {
         className="inline-flex min-h-11 items-center gap-2 font-bold text-emerald-700 md:hidden"
       >
         <BackIcon />
-        All lists
+        {t.allLists}
       </a>
 
       <header>
         {renaming ? (
           <NameForm
-            label="List name"
-            submitLabel="Save"
+            label={t.listName}
+            submitLabel={t.save}
             initialName={list.name}
             onSubmit={(name) => {
               dispatch({ type: 'list/rename', listId, name })
@@ -91,7 +92,7 @@ export function ListDetail({ list, dispatch }: Props) {
             <button
               type="button"
               className={iconButton}
-              aria-label="Rename list"
+              aria-label={t.renameList}
               onClick={() => setRenaming(true)}
             >
               <PencilIcon />
@@ -99,7 +100,7 @@ export function ListDetail({ list, dispatch }: Props) {
             <button
               type="button"
               className={iconButton}
-              aria-label="Delete list"
+              aria-label={t.deleteList}
               onClick={() => setConfirming('delete')}
             >
               <TrashIcon />
@@ -111,12 +112,12 @@ export function ListDetail({ list, dispatch }: Props) {
           <div className="mt-3 flex items-center gap-3">
             <progress
               className="progress h-2 flex-1"
-              aria-label="Items found"
+              aria-label={t.progressLabel}
               value={found.length}
               max={list.items.length}
             />
             <span className="text-sm text-stone-500">
-              {found.length} of {list.items.length} found
+              {t.foundCount(found.length, list.items.length)}
             </span>
           </div>
         )}
@@ -129,10 +130,11 @@ export function ListDetail({ list, dispatch }: Props) {
         >
           <p className="flex items-center gap-2 font-bold text-emerald-800">
             <CheckIcon />
-            Purchased on{' '}
-            {new Date(list.purchasedAt).toLocaleDateString('en', {
-              dateStyle: 'medium',
-            })}
+            {t.purchasedOn(
+              new Date(list.purchasedAt).toLocaleDateString(locale, {
+                dateStyle: 'medium',
+              }),
+            )}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
@@ -140,14 +142,14 @@ export function ListDetail({ list, dispatch }: Props) {
               className={primaryButton}
               onClick={() => dispatch({ type: 'list/reset', listId })}
             >
-              Shop again
+              {t.shopAgain}
             </button>
             <button
               type="button"
               className={secondaryButton}
               onClick={() => dispatch({ type: 'list/reopen', listId })}
             >
-              Reopen
+              {t.reopen}
             </button>
           </div>
         </div>
@@ -168,11 +170,11 @@ export function ListDetail({ list, dispatch }: Props) {
 
       {list.items.length === 0 && (
         <p className="text-stone-500">
-          This list is empty. Add the things you need to buy.
+          {t.emptyList}
         </p>
       )}
-      {renderItems('To buy', pending)}
-      {renderItems('Found', found)}
+      {renderItems(t.toBuy, pending)}
+      {renderItems(t.found, found)}
 
       {!purchased && list.items.length > 0 && (
         <button
@@ -183,17 +185,15 @@ export function ListDetail({ list, dispatch }: Props) {
           }
         >
           <CheckIcon />
-          Mark list as purchased
+          {t.markListPurchased}
         </button>
       )}
 
       {confirming === 'purchase' && (
         <ConfirmDialog
-          title="Mark list as purchased?"
-          message={`${pending.length} ${
-            pending.length === 1 ? 'item has' : 'items have'
-          } not been found yet. Everything will be marked as found.`}
-          confirmLabel="Mark as purchased"
+          title={t.purchaseTitle}
+          message={t.purchaseMessage(pending.length)}
+          confirmLabel={t.purchaseConfirm}
           onCancel={() => setConfirming(null)}
           onConfirm={() => {
             purchase()
@@ -204,9 +204,9 @@ export function ListDetail({ list, dispatch }: Props) {
 
       {confirming === 'delete' && (
         <ConfirmDialog
-          title={`Delete “${list.name}”?`}
-          message="The list and all its items will be removed. This cannot be undone."
-          confirmLabel="Delete"
+          title={t.deleteTitle(list.name)}
+          message={t.deleteMessage}
+          confirmLabel={t.delete}
           destructive
           onCancel={() => setConfirming(null)}
           onConfirm={() => {

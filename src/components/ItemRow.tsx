@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { t } from '../i18n.ts'
 import type { Item } from '../types.ts'
 import { PencilIcon, TrashIcon } from './icons.tsx'
 import { ItemForm } from './ItemForm.tsx'
@@ -58,7 +59,7 @@ export function ItemRow({ item, onToggle, onUpdate, onDelete }: Props) {
       <button
         type="button"
         className={iconButton}
-        aria-label={`Edit ${item.name}`}
+        aria-label={t.editItem(item.name)}
         onClick={() => setEditing(true)}
       >
         <PencilIcon />
@@ -66,7 +67,7 @@ export function ItemRow({ item, onToggle, onUpdate, onDelete }: Props) {
       <button
         type="button"
         className={iconButton}
-        aria-label={`Delete ${item.name}`}
+        aria-label={t.deleteItem(item.name)}
         onClick={onDelete}
       >
         <TrashIcon />

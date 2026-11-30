@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { t } from '../i18n.ts'
 import { dangerButton, primaryButton, secondaryButton } from './styles.ts'
 
 interface Props {
@@ -42,9 +43,9 @@ export function ConfirmDialog({
         {title}
       </h2>
       <p className="mt-2 text-stone-600">{message}</p>
-      <div className="mt-6 flex justify-end gap-2">
+      <div className="mt-6 flex flex-wrap justify-end gap-2">
         <button type="button" className={secondaryButton} onClick={onCancel}>
-          Cancel
+          {t.cancel}
         </button>
         <button
           type="button"

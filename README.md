@@ -2,7 +2,7 @@
 
 A mobile-friendly shopping list app that stores everything in the browser.
 
-Production domain: <https://sp.alianzagyc.com>
+Production domain: <https://sl.alianzagyc.com>
 
 ## Features
 
@@ -11,6 +11,7 @@ Production domain: <https://sp.alianzagyc.com>
 - Mark items as found
 - Mark a whole list as purchased, then reopen it or shop it again
 - Data persisted in `localStorage` and synced between open tabs
+- Available in English, Spanish and Portuguese
 
 ## Stack
 
@@ -29,6 +30,15 @@ npm run build     # type-check and build into dist/
 npm run preview   # serve the production build
 ```
 
+## Languages
+
+The interface follows the browser's language preferences: the first supported
+entry wins, falling back to English. Dates use the matching regional format.
+List and item names are shown exactly as typed.
+
+All text lives in `src/i18n.ts`. To change or add a translation, edit that file;
+the build fails if a language is missing a message.
+
 ## Project structure
 
 ```
@@ -36,6 +46,7 @@ src/
   components/   UI components
   lib/          id generation and hash routing
   state/        reducer, localStorage persistence and the store hook
+  i18n.ts       translations and language detection
   types.ts      data model
 ```
 
@@ -49,9 +60,9 @@ src/
 ### Custom domain
 
 1. In the Vercel project, open **Settings → Domains** and add
-   `sp.alianzagyc.com`.
+   `sl.alianzagyc.com`.
 2. At the DNS provider of `alianzagyc.com`, create a `CNAME` record with the name
-   `sp`, using the target value Vercel shows for the domain.
+   `sl`, using the target value Vercel shows for the domain.
 3. Wait for DNS propagation. Vercel issues the HTTPS certificate automatically.
 
 ## About the data
@@ -59,4 +70,4 @@ src/
 Lists live only in the browser where they were created: they are not shared
 between devices, and clearing site data removes them. Storage is also separate
 for each domain, so lists created on a `*.vercel.app` URL will not appear on
-`sp.alianzagyc.com`.
+`sl.alianzagyc.com`.

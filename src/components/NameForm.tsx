@@ -1,4 +1,5 @@
 import { type SubmitEvent, useState } from 'react'
+import { t } from '../i18n.ts'
 import { LIST_NAME_MAX } from '../state/reducer.ts'
 import { input, primaryButton, secondaryButton } from './styles.ts'
 
@@ -50,7 +51,7 @@ export function NameForm({
       </button>
       {onCancel && (
         <button type="button" className={secondaryButton} onClick={onCancel}>
-          Cancel
+          {t.cancel}
         </button>
       )}
     </form>
