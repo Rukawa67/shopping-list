@@ -61,7 +61,7 @@ export function ListsPanel({ lists, activeId, onCreate }: Props) {
               <a
                 href={listHref(list.id)}
                 aria-current={list.id === activeId ? 'page' : undefined}
-                className={`group flex items-center gap-3 rounded-3xl border-2border-line bg-surface p-3 shadow-[0_4px_0_var(--color-line)] transition-all hover:-translate-y-0.5 hover:border-primary md:aria-[current=page]:border-primary md:aria-[current=page]:bg-soft md:aria-[current=page]:shadow-[0_4px_0_var(--color-primary)] ${focusRing}`}
+                className={`group flex items-center gap-3 rounded-3xl border-2 border-line bg-surface p-3 shadow-[0_4px_0_var(--color-line)] transition-all hover:-translate-y-0.5 hover:border-primary md:aria-[current=page]:border-primary md:aria-[current=page]:bg-soft md:aria-[current=page]:shadow-[0_4px_0_var(--color-primary)] ${focusRing}`}
               >
                 <span
                   className={`grid size-12 shrink-0 place-items-center rounded-2xl text-on-fruit transition-transform group-hover:-rotate-8 ${bagColor(list.id)}`}
