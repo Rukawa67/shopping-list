@@ -37,13 +37,13 @@ export function ConfirmDialog({
         event.preventDefault()
         onCancel()
       }}
-      className="m-auto w-[min(24rem,calc(100%-2rem))] rounded-2xl bg-white p-6 text-stone-900 shadow-xl backdrop:bg-stone-900/50"
+      className="m-auto w-[min(24rem,calc(100%-2rem))] animate-pop rounded-3xl border-2 border-line bg-surface p-6 text-ink shadow-xl backdrop:bg-black/60"
     >
-      <h2 id={titleId} className="font-display text-xl font-bold break-words">
+      <h2 id={titleId} className="font-display text-2xl leading-tight font-extrabold wrap-anywhere">
         {title}
       </h2>
-      <p className="mt-2 text-stone-600">{message}</p>
-      <div className="mt-6 flex flex-wrap justify-end gap-2">
+      <p className="mt-2 text-muted">{message}</p>
+      <div className="mt-6 flex flex-wrap justify-end gap-3">
         <button type="button" className={secondaryButton} onClick={onCancel}>
           {t.cancel}
         </button>

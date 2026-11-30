@@ -1,14 +1,107 @@
 @import 'tailwindcss';
 
-@theme {
-  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+/*
+ * Colors are named by role, so components never need `dark:` variants: the dark
+ * theme only swaps the values below.
+ */
+@theme static {
+  --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Baloo 2', ui-rounded, system-ui, sans-serif;
+
+  --color-canvas: #fff5e6;
+  --color-dot: #f2d9b3;
+  --color-surface: #ffffff;
+  --color-soft: #ffeadb;
+  --color-ink: #2d2043;
+  --color-muted: #675879;
+  --color-line: #efd9bb;
+  --color-control: #a3845c;
+
+  --color-primary: #c4246c;
+  --color-primary-hover: #ab1b5c;
+  --color-primary-edge: #851247;
+  --color-on-primary: #ffffff;
+
+  --color-success: #17704a;
+  --color-success-soft: #dcf5e5;
+  --color-on-success: #ffffff;
+
+  --color-danger: #b3261e;
+  --color-danger-edge: #7c1710;
+  --color-on-danger: #ffffff;
+
+  --color-warning-soft: #ffe9a8;
+  --color-on-warning: #4a3300;
+
+  --color-awning-a: #e0447f;
+  --color-awning-b: #fffdf8;
+
+  /* Same in both themes: bright fills that always carry dark artwork. */
+  --color-tag: #ffd45c;
+  --color-on-tag: #3d2a00;
+  --color-berry: #ff9ec4;
+  --color-mango: #ffc65c;
+  --color-kiwi: #a8e07a;
+  --color-sky: #8fd3f4;
+  --color-grape: #c9b0ff;
+  --color-on-fruit: #2d2043;
+
+  --animate-pop: pop 0.35s ease-out;
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.8);
+    }
+    60% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
 }
 
 @layer base {
-  html {
+  :root {
     color-scheme: light;
-    @apply bg-stone-50 text-stone-900;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-canvas: #1a1330;
+    --color-dot: #2f2550;
+    --color-surface: #271e44;
+    --color-soft: #382a5c;
+    --color-ink: #f7f1ff;
+    --color-muted: #bfb0da;
+    --color-line: #45366e;
+    --color-control: #8a77bd;
+
+    --color-primary: #ff86bb;
+    --color-primary-hover: #ffa3cb;
+    --color-primary-edge: #b8447a;
+    --color-on-primary: #3a0820;
+
+    --color-success: #6fe3a5;
+    --color-success-soft: #17402f;
+    --color-on-success: #062818;
+
+    --color-danger: #ff9d8c;
+    --color-danger-edge: #b95546;
+    --color-on-danger: #3b0b04;
+
+    --color-warning-soft: #4d3a0c;
+    --color-on-warning: #ffe9a8;
+
+    --color-awning-a: #a8326a;
+    --color-awning-b: #e9d9f2;
+  }
+
+  body {
+    @apply bg-canvas font-medium text-ink;
+    background-image: radial-gradient(var(--color-dot) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
   }
 
   button:not(:disabled) {
@@ -17,23 +110,86 @@
 }
 
 @layer components {
+  /* Striped market awning with a scalloped edge. */
+  .awning {
+    position: relative;
+    height: 1.5rem;
+    margin-bottom: 1rem;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-awning-a) 0 2rem,
+      var(--color-awning-b) 2rem 4rem
+    );
+  }
+
+  .awning::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1rem;
+    background: inherit;
+    mask: radial-gradient(1rem at 1rem 0, #000 96%, #0000) 0 0 / 2rem 100%;
+  }
+
+  /* Paper receipt with a torn, zigzag bottom edge. */
+  .receipt {
+    position: relative;
+    margin-bottom: 10px;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--color-surface);
+    filter: drop-shadow(0 3px 6px rgb(45 32 67 / 0.14));
+  }
+
+  .receipt::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 10px;
+    background: var(--color-surface);
+    mask: conic-gradient(
+        from -45deg at bottom,
+        #0000,
+        #000 1deg 89deg,
+        #0000 90deg
+      )
+      50% / 20px 100%;
+  }
+
+  /* Candy-striped progress bar. */
   .progress {
     appearance: none;
     overflow: hidden;
-    border: 0;
+    border: 2px solid var(--color-control);
     border-radius: 999px;
-    background: var(--color-stone-200);
+    background: var(--color-surface);
   }
 
   .progress::-webkit-progress-bar {
-    background: var(--color-stone-200);
+    background: var(--color-surface);
   }
 
   .progress::-webkit-progress-value {
-    background: var(--color-emerald-600);
+    border-radius: 999px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-success) 0 6px,
+      color-mix(in srgb, var(--color-success) 75%, white) 6px 12px
+    );
+    transition: inline-size 0.3s ease-out;
   }
 
   .progress::-moz-progress-bar {
-    background: var(--color-emerald-600);
+    border-radius: 999px;
+    background: var(--color-success);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  .progress::-webkit-progress-value {
+    animation: none !important;
+    transition: none !important;
   }
 }

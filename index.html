@@ -7,14 +7,30 @@
       name="description"
       content="Create shopping lists, check off items as you find them, and keep everything saved in your browser."
     />
-    <meta name="theme-color" content="#065f46" />
+    <meta name="theme-color" content="#e0447f" />
+    <script>
+      // Applies the theme before the first paint to avoid a flash of the wrong
+      // colors. Keep the key in step with src/lib/theme.ts.
+      ;(function () {
+        var theme
+        try {
+          theme = localStorage.getItem('shopping-list:theme')
+        } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <link rel="canonical" href="https://sl.alianzagyc.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap"
     />
     <title>Shopping List</title>
   </head>
