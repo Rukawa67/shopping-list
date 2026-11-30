@@ -34,6 +34,21 @@ describe('language detection', () => {
   )
 })
 
+describe('dates', () => {
+  // Patterns are loose about punctuation, which varies between ICU versions.
+  it.each([
+    { locale: 'en-US', date: /^Nov 30, 2026$/, label: /^Created on Nov/ },
+    { locale: 'es-MX', date: /^30 nov\.? 2026$/, label: /^Creada el 30/ },
+    { locale: 'pt-BR', date: /^30 de nov\.? de 2026$/, label: /^Criada em 30/ },
+  ])('are formatted for $locale', async ({ locale, date, label }) => {
+    const { formatDate, t } = await loadWithLanguages(locale)
+    const formatted = formatDate(new Date(2026, 10, 30, 12).getTime())
+
+    expect(formatted).toMatch(date)
+    expect(t.createdOn(formatted)).toMatch(label)
+  })
+})
+
 describe('plural forms', () => {
   it.each([
     {

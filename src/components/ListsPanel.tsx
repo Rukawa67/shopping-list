@@ -3,6 +3,7 @@ import { listHref } from '../lib/route.ts'
 import type { ShoppingList } from '../types.ts'
 import { BasketArt } from './BasketArt.tsx'
 import { BagIcon, CheckIcon } from './icons.tsx'
+import { ListDate } from './ListDate.tsx'
 import { NameForm } from './NameForm.tsx'
 import { focusRing } from './styles.ts'
 
@@ -61,7 +62,7 @@ export function ListsPanel({ lists, activeId, onCreate }: Props) {
               <a
                 href={listHref(list.id)}
                 aria-current={list.id === activeId ? 'page' : undefined}
-                className={`group flex items-center gap-3 rounded-3xl border-2border-line bg-surface p-3 shadow-[0_4px_0_var(--color-line)] transition-all hover:-translate-y-0.5 hover:border-primary md:aria-[current=page]:border-primary md:aria-[current=page]:bg-soft md:aria-[current=page]:shadow-[0_4px_0_var(--color-primary)] ${focusRing}`}
+                className={`group flex items-center gap-3 rounded-3xl border-2 border-line bg-surface p-3 shadow-[0_4px_0_var(--color-line)] transition-all hover:-translate-y-0.5 hover:border-primary md:aria-[current=page]:border-primary md:aria-[current=page]:bg-soft md:aria-[current=page]:shadow-[0_4px_0_var(--color-primary)] ${focusRing}`}
               >
                 <span
                   className={`grid size-12 shrink-0 place-items-center rounded-2xl text-on-fruit transition-transform group-hover:-rotate-8 ${bagColor(list.id)}`}
@@ -69,8 +70,11 @@ export function ListsPanel({ lists, activeId, onCreate }: Props) {
                   <BagIcon className="size-7" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-lg leading-tight font-bold wrap-anywhere">
-                    {list.name}
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="max-w-full font-display text-lg leading-tight font-bold wrap-anywhere">
+                      {list.name}
+                    </span>
+                    <ListDate timestamp={list.createdAt} />
                   </span>
                   <Summary {...list} />
                 </span>
