@@ -11,6 +11,7 @@ Production domain: <https://sl.alianzagyc.com>
 - Mark items as found
 - Mark a whole list as purchased, then reopen it or shop it again
 - Data persisted in `localStorage` and synced between open tabs
+- Available in English, Spanish and Portuguese
 
 ## Stack
 
@@ -29,6 +30,15 @@ npm run build     # type-check and build into dist/
 npm run preview   # serve the production build
 ```
 
+## Languages
+
+The interface follows the browser's language preferences: the first supported
+entry wins, falling back to English. Dates use the matching regional format.
+List and item names are shown exactly as typed.
+
+All text lives in `src/i18n.ts`. To change or add a translation, edit that file;
+the build fails if a language is missing a message.
+
 ## Project structure
 
 ```
@@ -36,6 +46,7 @@ src/
   components/   UI components
   lib/          id generation and hash routing
   state/        reducer, localStorage persistence and the store hook
+  i18n.ts       translations and language detection
   types.ts      data model
 ```
 

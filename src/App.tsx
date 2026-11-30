@@ -1,5 +1,6 @@
 import { ListDetail } from './components/ListDetail.tsx'
 import { ListsPanel } from './components/ListsPanel.tsx'
+import { t } from './i18n.ts'
 import { createId } from './lib/id.ts'
 import { HOME_HREF, openList, useSelectedListId } from './lib/route.ts'
 import { useShoppingStore } from './state/useShoppingStore.ts'
@@ -22,15 +23,14 @@ export default function App() {
       <header className="bg-emerald-800 text-white">
         <div className="mx-auto max-w-5xl px-4 py-4">
           <h1 className="font-display text-2xl font-bold">
-            <a href={HOME_HREF}>Shopping List</a>
+            <a href={HOME_HREF}>{t.title}</a>
           </h1>
         </div>
       </header>
 
       {saveFailed && (
         <p role="alert" className="bg-amber-100 px-4 py-3 text-amber-900">
-          Your changes can’t be saved in this browser. Check that site storage is
-          allowed and not full.
+          {t.saveFailed}
         </p>
       )}
 
@@ -44,7 +44,7 @@ export default function App() {
             <ListDetail key={active.id} list={active} dispatch={dispatch} />
           ) : (
             <p className="rounded-2xl border border-dashed border-stone-300 p-8 text-center text-stone-500">
-              Create a list to start adding items.
+              {t.noActiveList}
             </p>
           )}
         </div>

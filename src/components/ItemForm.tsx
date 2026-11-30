@@ -1,4 +1,5 @@
 import { type SubmitEvent, useRef, useState } from 'react'
+import { t } from '../i18n.ts'
 import { ITEM_NAME_MAX, QUANTITY_MAX } from '../state/reducer.ts'
 import { PlusIcon } from './icons.tsx'
 import { input, primaryButton, secondaryButton } from './styles.ts'
@@ -46,8 +47,8 @@ export function ItemForm({
       <input
         ref={nameRef}
         className={`${input} w-full sm:w-auto sm:flex-1`}
-        aria-label="Item name"
-        placeholder={editing ? 'Item name' : 'Add an item…'}
+        aria-label={t.itemName}
+        placeholder={editing ? t.itemName : t.addItemPlaceholder}
         value={name}
         maxLength={ITEM_NAME_MAX}
         autoFocus={editing}
@@ -55,25 +56,25 @@ export function ItemForm({
       />
       <input
         className={`${input} flex-1 sm:w-24 sm:flex-none`}
-        aria-label="Quantity (optional)"
-        placeholder="Qty"
+        aria-label={t.quantityLabel}
+        placeholder={t.quantityPlaceholder}
         value={quantity}
         maxLength={QUANTITY_MAX}
         onChange={(event) => setQuantity(event.target.value)}
       />
       <button type="submit" className={primaryButton} disabled={!name.trim()}>
         {editing ? (
-          'Save'
+          t.save
         ) : (
           <>
             <PlusIcon />
-            Add
+            {t.add}
           </>
         )}
       </button>
       {onCancel && (
         <button type="button" className={secondaryButton} onClick={onCancel}>
-          Cancel
+          {t.cancel}
         </button>
       )}
     </form>

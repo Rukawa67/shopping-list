@@ -1,3 +1,4 @@
+import { t } from '../i18n.ts'
 import { listHref } from '../lib/route.ts'
 import type { ShoppingList } from '../types.ts'
 import { NameForm } from './NameForm.tsx'
@@ -9,21 +10,25 @@ interface Props {
 }
 
 function summary({ items, purchasedAt }: ShoppingList) {
-  if (purchasedAt !== null) return 'Purchased'
-  if (items.length === 0) return 'Empty'
+  if (purchasedAt !== null) return t.statusPurchased
+  if (items.length === 0) return t.statusEmpty
   const found = items.filter((item) => item.found).length
-  return `${found} of ${items.length} found`
+  return t.foundCount(found, items.length)
 }
 
 export function ListsPanel({ lists, activeId, onCreate }: Props) {
   return (
-    <nav aria-label="Shopping lists" className="space-y-4">
-      <h2 className="font-display text-xl font-bold">My lists</h2>
-      <NameForm label="New list name" submitLabel="Create" onSubmit={onCreate} />
+    <nav aria-label={t.listsLabel} className="space-y-4">
+      <h2 className="font-display text-xl font-bold">{t.myLists}</h2>
+      <NameForm
+        label={t.newListName}
+        submitLabel={t.create}
+        onSubmit={onCreate}
+      />
 
       {lists.length === 0 ? (
         <p className="text-stone-500">
-          You have no lists yet. Create your first one above.
+          {t.noLists}
         </p>
       ) : (
         <ul className="space-y-2">
