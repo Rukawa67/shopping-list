@@ -31,6 +31,12 @@ npm run build     # type-check and build into dist/
 npm run preview   # serve the production build
 ```
 
+## Continuous integration
+
+GitHub Actions runs lint, tests and the production build on every pull request
+targeting `main`, and on every push to `main`. The workflow is in
+`.github/workflows/ci.yml`.
+
 ## Languages
 
 The interface follows the browser's language preferences: the first supported
