@@ -1,0 +1,54 @@
+import { listHref } from '../lib/route.ts'
+import type { ShoppingList } from '../types.ts'
+import { NameForm } from './NameForm.tsx'
+
+interface Props {
+  lists: ShoppingList[]
+  activeId: string | undefined
+  onCreate: (name: string) => void
+}
+
+function summary({ items, purchasedAt }: ShoppingList) {
+  if (purchasedAt !== null) return 'Purchased'
+  if (items.length === 0) return 'Empty'
+  const found = items.filter((item) => item.found).length
+  return `${found} of ${items.length} found`
+}
+
+export function ListsPanel({ lists, activeId, onCreate }: Props) {
+  return (
+    <nav aria-label="Shopping lists" className="space-y-4">
+      <h2 className="font-display text-xl font-bold">My lists</h2>
+      <NameForm label="New list name" submitLabel="Create" onSubmit={onCreate} />
+
+      {lists.length === 0 ? (
+        <p className="text-stone-500">
+          You have no lists yet. Create your first one above.
+        </p>
+      ) : (
+        <ul className="space-y-2">
+          {lists.map((list) => (
+            <li key={list.id}>
+              <a
+                href={listHref(list.id)}
+                aria-current={list.id === activeId ? 'page' : undefined}
+                className="block rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-emerald-400 focus-visible:outline-2 focus-visible:outline-emerald-600 md:aria-[current=page]:border-emerald-600 md:aria-[current=page]:bg-emerald-50"
+              >
+                <span className="block font-bold break-words">{list.name}</span>
+                <span
+                  className={`block text-sm ${
+                    list.purchasedAt !== null
+                      ? 'font-bold text-emerald-700'
+                      : 'text-stone-500'
+                  }`}
+                >
+                  {summary(list)}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </nav>
+  )
+}

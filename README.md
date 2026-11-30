@@ -1,0 +1,62 @@
+# Shopping List
+
+A mobile-friendly shopping list app that stores everything in the browser.
+
+Production domain: <https://sp.alianzagyc.com>
+
+## Features
+
+- Create, rename and delete multiple shopping lists
+- Add, edit and delete items, with an optional quantity
+- Mark items as found
+- Mark a whole list as purchased, then reopen it or shop it again
+- Data persisted in `localStorage` and synced between open tabs
+
+## Stack
+
+React, TypeScript, Vite, Tailwind CSS and Google Fonts (Fraunces and Nunito).
+
+## Development
+
+Requires Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev       # local dev server
+npm run test      # unit tests
+npm run lint      # lint
+npm run build     # type-check and build into dist/
+npm run preview   # serve the production build
+```
+
+## Project structure
+
+```
+src/
+  components/   UI components
+  lib/          id generation and hash routing
+  state/        reducer, localStorage persistence and the store hook
+  types.ts      data model
+```
+
+## Deploying to Vercel
+
+1. In Vercel, choose **Add New → Project** and import this repository.
+2. Keep the detected **Vite** preset (build `npm run build`, output `dist`) and
+   deploy. No environment variables are needed.
+3. Every push to `main` then deploys to production.
+
+### Custom domain
+
+1. In the Vercel project, open **Settings → Domains** and add
+   `sp.alianzagyc.com`.
+2. At the DNS provider of `alianzagyc.com`, create a `CNAME` record with the name
+   `sp`, using the target value Vercel shows for the domain.
+3. Wait for DNS propagation. Vercel issues the HTTPS certificate automatically.
+
+## About the data
+
+Lists live only in the browser where they were created: they are not shared
+between devices, and clearing site data removes them. Storage is also separate
+for each domain, so lists created on a `*.vercel.app` URL will not appear on
+`sp.alianzagyc.com`.
